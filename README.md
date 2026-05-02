@@ -14,14 +14,14 @@ A lightweight, custom-built Chromium browser powered by Electron.js. Arrow featu
 * **Smart Omnibox:** Automatically detects whether you are typing a URL or a search query and routes accordingly (defaults to Google Search).
 * **Frameless Window:** Custom integrated OS window controls that blend seamlessly into the dark theme.
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 * **Core Engine:** [Electron.js](https://www.electronjs.org/) (Chromium)
 * **Frontend UI:** Vanilla HTML, CSS, JavaScript
 * **Ad Blocking Engine:** `@ghostery/adblocker-electron`
 * **Build Tool:** `electron-builder`
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 You will need [Node.js](https://nodejs.org/) installed on your machine.
