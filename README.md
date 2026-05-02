@@ -1,14 +1,11 @@
-# Arrow---Web-Browser
-Here is a professional, complete `README.md` file tailored specifically for the "Arrow" browser we just built. You can copy this directly and paste it into your GitHub repository.
-
-```markdown
 # 🏹 Arrow Browser
 
 A lightweight, custom-built Chromium browser powered by Electron.js. Arrow features a brutalist, terminal-inspired dark theme, a custom multi-tab management system, and aggressive, hardware-level ad and tracker blocking.
 
-![Arrow Browser Screenshot](https://via.placeholder.com/800x450/0a0a0a/ffffff?text=Arrow+Browser+Terminal+Interface) *(Note: Replace this link with an actual screenshot of your browser!)*
+![Arrow Browser Screenshot]
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/901f8d45-4024-4e9a-8ccc-477611f2e102" />
 
-## ✨ Key Features
+## Key Features
 
 * **Aggressive Network Ad-Blocking:** Uses the Ghostery core engine paired with maximum-aggression uBlock Origin and EasyList filters to kill trackers and banner ads before they even load.
 * **YouTube "Ad Assassin":** A custom-injected script that actively monitors the DOM to instantly mute, fast-forward, and skip unskippable video ads in milliseconds.
