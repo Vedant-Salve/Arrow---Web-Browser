@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arrow</title>
+    <style>
+        :root {
+            --bg-main: #0a0a0a;
+            --nav-bg: #000000;
+            --border-color: #333333;
+            --primary: #ffffff;
+            --text-main: #ffffff;
+            --text-muted: #666666;
+            --hover-bg: #1a1a1a;
+            --tab-bg: #000000;
+            --tab-active: #111111;
+            --font-mono: 'Courier New', Consolas, monospace;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: var(--font-mono); }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding-top: 90px;
+        }
+
+        #ui-header {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            z-index: 1000;
+            background: var(--tab-bg);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        /* --- DRAGGABLE TAB BAR --- */
+        #tab-bar {
+            height: 40px;
+            display: flex;
+            align-items: flex-end;
+            padding: 0 140px 0 10px; /* 140px right padding prevents tabs from hiding window controls */
+            gap: 2px;
+            overflow-x: auto;
+            border-bottom: 1px solid var(--border-color);
+            -webkit-app-region: drag; /* Allows moving the window */
+        }
+
+        .tab {
+            background: var(--nav-bg);
+            border: 1px solid var(--border-color);
+            border-bottom: none;
+            padding: 8px 12px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 140px;
+            max-width: 220px;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: all 0.2s;
+            -webkit-app-region: no-drag; /* Makes the tab clickable */
+        }
+
+        .tab:hover { background: var(--hover-bg); color: var(--text-main); }
+        
+        .tab.active {
+            background: var(--tab-active);
+            color: var(--text-main);
+            border-top: 2px solid var(--primary);
+        }
+
+        .tab-title { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        .tab-close {
+            background: transparent; border: none; color: inherit;
+            cursor: pointer; font-size: 16px; width: 20px; height: 20px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .tab-close:hover { color: #ff0000; }
+
+        #new-tab-btn {
+            background: transparent; border: 1px solid var(--border-color);
+            border-bottom: none; font-size: 16px; color: var(--text-muted);
+            cursor: pointer; padding: 6px 12px; margin-bottom: 0px;
+            transition: all 0.2s;
+            -webkit-app-region: no-drag; /* Makes the button clickable */
+        }
+        #new-tab-btn:hover { background: var(--primary); color: #000; }
+
+        .navbar {
+            background: var(--nav-bg);
+            height: 50px; display: flex; gap: 8px; align-items: center; padding: 0 12px;
+        }
+
+        .nav-button {
+            background: transparent; color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 6px 12px; cursor: pointer; font-size: 14px;
+            text-transform: uppercase; letter-spacing: 1px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .nav-button:hover { background: var(--primary); color: #000; }
+
+        .input-wrapper {
+            flex: 1; display: flex; background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            padding: 6px 16px; transition: border 0.2s;
+        }
+        .input-wrapper:focus-within { border-color: var(--primary); }
+
+        #urlInput {
+            flex: 1; border: none; background: transparent;
+            font-size: 14px; outline: none; color: var(--primary);
+            font-family: var(--font-mono);
+        }
+
+        #loading-bar {
+            position: absolute; bottom: -1px; left: 0; height: 2px;
+            background-color: var(--primary); width: 0%; opacity: 0;
+            transition: width 0.3s ease-out, opacity 0.3s ease-out; z-index: 1001;
+        }
+
+        .home-container { text-align: center; width: 100%; max-width: 650px; padding: 40px 20px; }
+        .home-logo { font-size: 48px; font-weight: bold; margin-bottom: 24px; color: var(--primary); letter-spacing: -2px; }
+        .home-container h1 { font-size: 24px; margin-bottom: 30px; text-transform: uppercase; letter-spacing: 2px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; display: inline-block; }
+        
+        .search-box { display: flex; background: var(--nav-bg); border: 1px solid var(--border-color); padding: 4px; }
+        .search-box span { color: var(--primary); padding: 10px 0 10px 15px; font-weight: bold; }
+        .search-box input { flex: 1; border: none; font-size: 16px; outline: none; background: transparent; color: var(--primary); padding-left: 10px; }
+        .search-box button { padding: 10px 24px; background: transparent; color: var(--text-main); border: 1px solid var(--border-color); cursor: pointer; text-transform: uppercase; transition: all 0.2s; }
+        .search-box button:hover { background: var(--primary); color: #000; }
+    </style>
+</head>
+<body>
+    
+    <div id="ui-header">
+        <div id="tab-bar">
+            <div id="tabs-container" style="display: flex; gap: 2px;"></div>
+            <button id="new-tab-btn">[+]</button>
+        </div>
+
+        <div class="navbar">
+            <button class="nav-button" id="backBtn">◄</button>
+            <button class="nav-button" id="forwardBtn">►</button>
+            <button class="nav-button" id="reloadBtn">R</button>
+            <button class="nav-button" id="homeBtn">H</button>
+            <div class="input-wrapper">
+                <input type="text" id="urlInput" placeholder="ENTER TARGET...">
+            </div>
+            <div id="loading-bar"></div>
+        </div>
+    </div>
+
+    <div class="home-container">
+        <div class="home-logo">&gt;_</div>
+        <h1>Arrow_Ready</h1>
+        <div class="search-box">
+            <span>$</span>
+            <input type="text" id="homeSearch" placeholder="Execute search query..." autofocus>
+            <button id="homeSearchBtn">Init</button>
+        </div>
+    </div>
+
+    <script>
+        const urlInput = document.getElementById('urlInput');
+        const homeSearch = document.getElementById('homeSearch');
+        const tabsContainer = document.getElementById('tabs-container');
+        const loadingBar = document.getElementById('loading-bar');
+        
+        let activeTabId = null;
+        let loadInterval;
+
+        function handleSearch(url) { if (url.trim()) window.browserAPI.navigate(url); }
+
+        document.getElementById('homeSearchBtn').addEventListener('click', () => handleSearch(homeSearch.value));
+        homeSearch.addEventListener('keypress', (e) => { if (e.key === 'Enter') handleSearch(homeSearch.value); });
+        urlInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') handleSearch(urlInput.value); });
+        
+        document.getElementById('backBtn').addEventListener('click', () => window.browserAPI.goBack());
+        document.getElementById('forwardBtn').addEventListener('click', () => window.browserAPI.goForward());
+        document.getElementById('reloadBtn').addEventListener('click', () => window.browserAPI.reload());
+        document.getElementById('homeBtn').addEventListener('click', () => window.browserAPI.goHome());
+
+        document.getElementById('new-tab-btn').addEventListener('click', () => window.browserAPI.newTab('home'));
+
+        function setActiveTabVisuals(tabId) {
+            activeTabId = tabId;
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            const activeTab = document.getElementById(tabId);
+            if (activeTab) activeTab.classList.add('active');
+        }
+
+        window.browserAPI.onTabCreated((data) => {
+            const tabEl = document.createElement('div');
+            tabEl.className = 'tab'; tabEl.id = data.tabId;
+            tabEl.innerHTML = `<span class="tab-title">${data.title}</span><button class="tab-close">×</button>`;
+            tabEl.addEventListener('click', (e) => {
+                if (e.target.className !== 'tab-close') { window.browserAPI.switchTab(data.tabId); setActiveTabVisuals(data.tabId); }
+            });
+            tabEl.querySelector('.tab-close').addEventListener('click', (e) => {
+                e.stopPropagation(); window.browserAPI.closeTab(data.tabId); tabEl.remove();
+            });
+            tabsContainer.appendChild(tabEl);
+            setActiveTabVisuals(data.tabId);
+        });
+
+        window.browserAPI.onUpdateTabTitle((data) => {
+            const tab = document.getElementById(data.tabId);
+            if (tab) tab.querySelector('.tab-title').textContent = data.title;
+        });
+
+        window.browserAPI.onActiveTabChanged((tabId) => setActiveTabVisuals(tabId));
+        window.browserAPI.onAllTabsClosed(() => { activeTabId = null; urlInput.value = ''; });
+        window.browserAPI.onUrlUpdate((url) => { urlInput.value = url; });
+
+        window.browserAPI.onLoadStart(() => {
+            loadingBar.style.opacity = '1'; loadingBar.style.width = '10%';
+            let progress = 10; clearInterval(loadInterval);
+            loadInterval = setInterval(() => { progress += (90 - progress) * 0.1; loadingBar.style.width = `${progress}%`; }, 200);
+        });
+
+        window.browserAPI.onLoadStop(() => {
+            clearInterval(loadInterval); loadingBar.style.width = '100%';
+            setTimeout(() => { loadingBar.style.opacity = '0'; setTimeout(() => { loadingBar.style.width = '0%'; }, 300); }, 400);
+        });
+    </script>
+</body>
+</html>
