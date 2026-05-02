@@ -3,7 +3,7 @@
 A lightweight, custom-built Chromium browser powered by Electron.js. Arrow features a brutalist, terminal-inspired dark theme, a custom multi-tab management system, and aggressive, hardware-level ad and tracker blocking.
 
 ![Arrow Browser Screenshot]
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/901f8d45-4024-4e9a-8ccc-477611f2e102" />
+<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/803eee9c-ed4f-484f-a1cb-674fc5de1bab" />
 
 ## Key Features
 
